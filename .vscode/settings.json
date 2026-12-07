@@ -27,8 +27,8 @@
     "build-a-data-sanitizer": true,
     "build-a-weather-service-api": true,
     "build-a-bank-api": true,
-    "build-a-resource-monitor": false,
-    "build-a-chat-app": true,
+    "build-a-resource-monitor": true,
+    "build-a-chat-app": false,
     "build-jwt-protected-routes": true
   },
   "chat.disableAIFeatures": true,
@@ -42,7 +42,7 @@
       "open": true,
       "showLoader": true,
       "timeout": 4000,
-      "url": "https://glowing-zebra-jjqg9xww4jxr37j-8080.app.github.dev"
+      "url": "https://refactored-rotary-phone-wrg4xwjj9rrwf95pg-8080.app.github.dev"
     }
   ],
   "terminal.integrated.defaultProfile.linux": "bash",
