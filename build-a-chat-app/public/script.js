@@ -42,7 +42,11 @@ connectBtn.addEventListener('click', () => {
     return;
   }
   const username = usernameInput.value.trim() || 'Anonymous';
-  socket = new WebSocket(`ws://localhost:3001?username=${encodeURIComponent(username)}`);
+
+  // Build the WebSocket URL dynamically incase the path changes
+  const protocol = window.location.protocol === 'https:' 
+    ? 'wss' : 'ws';
+  socket = new WebSocket(`${protocol}://${window.location.host}?username=${encodeURIComponent(username)}`);
 
   socket.onopen = () => setConnected(true);
 

@@ -1,6 +1,6 @@
 import http from 'http';
 import fs from 'fs';
-import { WebSocketServer } from 'ws';
+import { WebSocket, WebSocketServer } from 'ws';
 
 const PORT = 3001;
 
@@ -13,6 +13,10 @@ const server = http.createServer((req, res) => {
         "/index.html": {
             path: "./public/index.html",
             contentType: "text/html"
+        },
+        "/script.js": {
+            path: "./public/script.js",
+            contentType: "application/javascript"
         }
     }
 
@@ -66,6 +70,8 @@ wss.on('connection', (socket, req) => {
     socket.on('message', (msg) => {
         const { username, text } = JSON.parse(msg.toString());
 
+        console.log(`Client ${username} sent ${text}.`);
+
         broadcastHelper({ 
             "type": "chat", 
             username, 
@@ -74,6 +80,8 @@ wss.on('connection', (socket, req) => {
     });
 
     socket.on('close', () => {
+        console.log(`Client ${username} left.`);
+        
         broadcastHelper({ 
             "type": "system", 
             "text": `${username} left.` 
@@ -82,5 +90,5 @@ wss.on('connection', (socket, req) => {
 })
 
 server.listen(PORT, () => {
-    console.log(`Server listening on port: http://localhost:${PORT}/`);
+    console.log(`Chat server running at http://localhost:${PORT}/`);
 });
