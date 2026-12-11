@@ -58,4 +58,44 @@ router.post("/register", async (req, res) => {
     }
 })
 
+router.post('/login', async (req, res) => {
+    try {
+        const { email, password } = req.body;
+        
+        // Use the same generic "Invalid credentials" message whether the email or the password is wrong, 
+        // so an attacker cannot tell which emails are registered.
+        if (!email || !password) {
+            return res.status(400).json({
+                "message": "Invalid credentials",
+            })
+        }
+
+        // Get user by email
+        const user = findByEmail(email);
+
+        // If user exists, check if password is valid
+        const match = user ? await bcrypt.compare(password, user.passwordHash) : false;
+
+        if (!user || !match) {
+            return res.status(401).json({
+                "message": "Invalid credentials",
+            })
+        }
+
+        // Sign a token for the logged in user
+        const token = signToken(user);
+
+        return res.status(200).json({
+            token,
+            "message": "User logged in successfully"
+        })
+
+    } catch (error) {
+        console.log('Error during login', error);
+        return res.status(500).json({
+            message: 'Internal server error'
+        });
+    }
+})
+
 export default router;
