@@ -1,4 +1,5 @@
 import { verifyToken } from '../utils/jwt.js';
+import { isBlacklisted } from '../utils/token-blacklist.js';
 
 export default function authenticate(req, res, next) {
     const authHeader = req.headers.authorization;
@@ -11,6 +12,15 @@ export default function authenticate(req, res, next) {
 
     // Get token from "Bearer <token>"
     const token = authHeader.split(" ")[1];
+
+    const blacklistToken = isBlacklisted(token);
+
+    // Check if token is blacklisted before moving forward
+    if (blacklistToken) {
+        return res.status(401).json({
+            "message": "Token has been invalidated. Log in again."
+        });
+    }
 
     const decoded = verifyToken(token);
 
