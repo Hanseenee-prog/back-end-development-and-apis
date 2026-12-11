@@ -3,6 +3,7 @@ import { findByEmail, readUsers, writeUsers } from '../utils/db.js';
 import bcrypt from 'bcryptjs';
 import { randomUUID } from 'crypto';
 import { signToken } from "../utils/jwt.js";
+import authenticate from "../middleware/authenticate.js";
 
 const router = express.Router();
 
@@ -96,6 +97,12 @@ router.post('/login', async (req, res) => {
             message: 'Internal server error'
         });
     }
+})
+
+router.get('/profile', authenticate, (req, res) => {
+    res.json({
+        "user": req.user,
+    })
 })
 
 export default router;
