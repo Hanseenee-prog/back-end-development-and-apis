@@ -1,6 +1,6 @@
 import express from "express";
 import { findByEmail, readUsers, writeUsers } from '../utils/db.js';
-import bcrypt from 'bcryptjs';
+import bcrypt from 'bcrypt';
 import { randomUUID } from 'crypto';
 import { signToken } from "../utils/jwt.js";
 import authenticate from "../middleware/authenticate.js";
