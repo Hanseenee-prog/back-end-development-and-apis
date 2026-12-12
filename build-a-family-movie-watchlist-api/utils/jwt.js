@@ -10,7 +10,7 @@ export function signToken(payload) {
 
 export function verifyToken(token) {
     try {
-        jwt.verify(token, process.env.JWT_SECRET);
+        return jwt.verify(token, process.env.JWT_SECRET);
     } catch (error) {
         console.log('Token Error', error.message);
         return null
