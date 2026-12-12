@@ -4,6 +4,7 @@ import bcrypt from 'bcryptjs';
 import { randomUUID } from 'crypto';
 import { signToken } from "../utils/jwt.js";
 import authenticate from "../middleware/authenticate.js";
+import { blacklistToken } from "../utils/token-blacklist.js";
 
 const router = express.Router();
 
@@ -102,7 +103,21 @@ router.post('/login', async (req, res) => {
 router.get('/profile', authenticate, (req, res) => {
     res.json({
         "user": req.user,
-    })
-})
+    });
+});
+
+router.post("/logout", authenticate, (req, res) => {
+    const authHeader = req.headers.authorization;
+
+    // Get token from "Bearer <token>"
+    const token = authHeader.split(" ")[1];
+
+    // Blacklist token once user logs out
+    blacklistToken(token);
+
+    res.status(200).json({
+        "message": "Logged out successfully",
+    });
+});
 
 export default router;
