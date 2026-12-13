@@ -2,7 +2,7 @@ import { isBlacklisted } from "../utils/token-blacklist.js";
 import { verifyToken } from "../utils/jwt.js";
 
 export function authenticate(req, res, next) {
-    const authHeader = req.headers.authentication;
+    const authHeader = req.headers.authorization;
 
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
         return res.status(401).json({
@@ -32,5 +32,5 @@ export function authenticate(req, res, next) {
     }
 
     req.user = decoded_payload;
-    next();
+    return next();
 }
