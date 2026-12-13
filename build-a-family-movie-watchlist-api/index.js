@@ -14,6 +14,11 @@ app.get("/", (req, res) => {
 
 app.use("/api/watchlist", watchlistRoutes);
 
+// The error handling middleware
+app.use((err, req, res, next) => {
+  return res.status(err.status || 500).json({ "error": err.massage })
+})
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}...`);
 });
