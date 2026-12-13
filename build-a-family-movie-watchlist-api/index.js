@@ -1,6 +1,6 @@
 import express from "express";
 import helmet from "helmet";
-import { authRoutes } from "./routes/auth.js";
+import authRoutes from "./routes/auth.js";
 import watchlistRoutes from "./routes/watchlist.js";
 
 const PORT = process.env.PORT;
