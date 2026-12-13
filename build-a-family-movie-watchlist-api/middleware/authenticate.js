@@ -1,4 +1,5 @@
 import { isBlacklisted } from "../utils/token-blacklist.js";
+import { verifyToken } from "../utils/jwt.js";
 
 export function authenticate(req, res, next) {
     const authHeader = req.headers.authentication;
