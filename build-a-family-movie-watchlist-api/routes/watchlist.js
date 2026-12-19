@@ -9,11 +9,9 @@ router.get("/:userId", authenticate, (req, res) => {
     try {
         const { userId } = req.params;
 
-        const userWatchlist = getWatchlist(userId);
+        const userWatchlist = getWatchlist(Number(userId));
 
-        return res.status(200).json({ 
-            "watchlist": userWatchlist, 
-        });
+        return res.status(200).json(userWatchlist);
     } catch (error) {
         return res.status(500).json({ error: error.message });
     }
@@ -30,10 +28,7 @@ router.post("/:userId/movies", authenticate, authorizeModification, (req, res) =
 
         const addedMovie = addMovie(Number(userId), movieData);
 
-        return res.status(201).json({ 
-            addedMovie,
-            "message": "Movie added.", 
-        });
+        return res.status(201).json(addedMovie);
     } catch (error) {
         return res.status(500).json({ error: error.message });
     }
@@ -48,7 +43,7 @@ router.put("/:userId/movies/:movieId", authenticate, authorizeModification, (req
             return res.status(403).json({ error: "Movie data is required." });
         }
 
-        const updatedMovie = updateMovie(Number(userId), movieId, updates);
+        const updatedMovie = updateMovie(Number(userId), Number(movieId), updates);
 
         if (!updatedMovie) {
             return res.status(404).json({ error: "Movie not found." });
@@ -64,7 +59,7 @@ router.delete("/:userId/movies/:movieId", authenticate, authorizeModification, (
     try {
         const { userId, movieId } = req.params;
 
-        const result = deleteMovie(Number(userId), movieId);
+        const result = deleteMovie(Number(userId), Number(movieId));
 
         if (!result) {
             return res.status(404).json({ error: "Movie not found." });

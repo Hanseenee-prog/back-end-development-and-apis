@@ -18,6 +18,8 @@ router.post("/login", async (req, res) => {
     
         //  If username does not exist, send a 401 status
         const existingUser = findByUsername(username);
+
+        console.log(existingUser);
     
         if (!existingUser) {
             return res.status(401).json({
@@ -34,11 +36,17 @@ router.post("/login", async (req, res) => {
             });
         }
 
-        const token = signToken(existingUser);
+        const token = signToken({
+            id: existingUser.id,
+            name: existingUser.name,
+            username: existingUser.username,
+            role: existingUser.role,
+            passwordHash: existingUser.passwordHash
+        });
 
         return res.status(200).json({
             "token": token,
-            "error": "Login Successful",
+            "message": "Login Successful",
         });
 
     } catch (error) {

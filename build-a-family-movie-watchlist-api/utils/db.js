@@ -21,7 +21,7 @@ export function findByUsername(username) {
 
 export function findById(id) {
   return users.find((u) => u.id === id) || null;
-}33
+}
 
 export function getWatchlist(userId) {
   if (!findById(userId)) {
